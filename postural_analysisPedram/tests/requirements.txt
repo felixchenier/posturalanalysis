@@ -1,0 +1,25 @@
+# Test requirements for Postural Analysis Dashboard
+
+# Core testing framework
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+pytest-timeout>=2.1.0
+
+# Testing utilities
+unittest-mock>=1.0.0
+factory-boy>=3.3.0
+faker>=19.0.0
+
+# Test data generation
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Optional: Performance testing
+pytest-benchmark>=4.0.0
+
+# Optional: Parallel testing
+pytest-xdist>=3.3.0
+
+# Optional: HTML reporting
+pytest-html>=3.2.0

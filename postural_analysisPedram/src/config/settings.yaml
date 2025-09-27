@@ -1,0 +1,51 @@
+# Sampling parameters
+sampling_rate: 200  # Hz
+
+# Filter configuration
+butterworth:
+  cutoff_frequency: 100  # Hz
+  order: 2
+
+# Dashboard configuration
+dashboard:
+  # Key points for phase segmentation (sequential order)
+  key_points: ['Start', 'BS_Start', 'BS_Peak', 'Phase1_start', 'Phase1_End', 'Phase2_End', 'fin_BS_Peak', 'start_quiet_fin', 'End']
+  
+  # Colors for each point
+  slider_colors:
+    Start: '#2c3e50'
+    BS_Start: '#3498db'
+    BS_Peak: '#e74c3c'
+    Phase1_start: '#f39c12'
+    Phase1_End: '#27ae60'
+    Phase2_End: '#9b59b6'
+    fin_BS_Peak: '#e67e22'
+    start_quiet_fin: '#1abc9c'
+    End: '#34495e'
+  
+  # Server configuration
+  server:
+    host: '127.0.0.1'
+    port: 8052
+    debug: false
+
+# Phase segmentation (event labels)
+phases:
+  Quite_standing: ["Start", "BS_Start"]
+  BS: ["BS_Start", "BS_Peak"]
+  Leaning: ["BS_Peak", "Phase1_start"]
+  Phase1: ["Phase1_start", "Phase1_End"]
+  Phase2: ["Phase1_End", "Phase2_End"]
+  fin_BS: ["Phase2_End", "fin_BS_Peak"]
+  fin_leaning: ["fin_BS_Peak", "start_quiet_fin"]
+  fin_Quite_standing: ["start_quiet_fin", "End"]
+
+# Normalization settings
+foot_normalization:
+  enable: true
+  foot_length_cm: 25.0
+  foot_width_cm: 10.0
+
+# Paths
+input_path: "./data/raw/"
+output_path: "./data/processed/"
